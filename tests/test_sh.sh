@@ -74,4 +74,11 @@ run_test "active_working" true false true true
 # Test Case 5: Disable state indicator
 run_test "active_working" true true true false
 
+# Test Case 6: cwd outside a git repository must not fall back to the bare "agy" output
+non_git_output=$(run_test "non_git_cwd" true true true true | grep -v '\[TEST\]')
+if [ "$(printf '%s' "$non_git_output" | tr -d '[:space:]')" = "agy" ]; then
+    echo "FAIL: non-git cwd collapsed to the bare agy fallback"
+    exit 1
+fi
+
 echo -e "\n\033[32m[SUCCESS] All statusline.sh tests completed!\033[0m"

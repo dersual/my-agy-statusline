@@ -118,10 +118,10 @@ DIRNAME=$(basename "$CWD")
 # ─── Fallback Git Branch Detection ───────────────────────────────────────────
 if [ -z "$VCS_BRANCH" ] || [ "$VCS_BRANCH" = "null" ]; then
     if [ -n "$CWD" ] && [ -d "$CWD" ]; then
-        git_branch=$(git -C "$CWD" branch --show-current 2>/dev/null)
+        git_branch=$(git -C "$CWD" branch --show-current 2>/dev/null || true)
         if [ -n "$git_branch" ]; then
             VCS_BRANCH="$git_branch"
-            git_status=$(git -C "$CWD" status --porcelain 2>/dev/null)
+            git_status=$(git -C "$CWD" status --porcelain 2>/dev/null || true)
             if [ -n "$git_status" ]; then
                 VCS_DIRTY="true"
             else
