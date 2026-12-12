@@ -171,8 +171,8 @@ format_reset_time() {
     local epoch=""
     if date -d "$reset_iso" +%s >/dev/null 2>&1; then
         epoch=$(date -d "$reset_iso" +%s 2>/dev/null)
-    elif date -j -f "%Y-%m-%dT%H:%M:%SZ" "$reset_iso" +%s >/dev/null 2>&1; then
-        epoch=$(date -j -f "%Y-%m-%dT%H:%M:%SZ" "$reset_iso" +%s 2>/dev/null)
+    elif TZ=UTC date -j -f "%Y-%m-%dT%H:%M:%SZ" "$reset_iso" +%s >/dev/null 2>&1; then
+        epoch=$(TZ=UTC date -j -f "%Y-%m-%dT%H:%M:%SZ" "$reset_iso" +%s 2>/dev/null)
     elif date -j -f "%Y-%m-%dT%H:%M:%S%z" "$reset_iso" +%s >/dev/null 2>&1; then
         local clean_iso
         # Strip colon from ISO-8601 offset for BSD date (%z requires no colon)
